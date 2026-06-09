@@ -4,6 +4,7 @@ import { fetchMovies } from './services/tmdb';
 import type { Movie } from './types/movie';
 import { MovieGrid } from './components/MovieGrid/MovieGrid';
 import { MovieControls } from './components/MovieControls/MovieControls';
+import { Hero } from './components/Hero/Hero';
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -12,6 +13,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const viewKey = `${selectedGenre}-${selectedSort}`;
+  const featuredMove = movies[0];
 
   useEffect(() => {
     const loadMovies = async () => {
@@ -39,6 +41,8 @@ function App() {
 
   return (
     <main className="app">
+      <Hero featuredMovie={featuredMove} />
+
       <MovieControls
         selectedGenre={selectedGenre}
         selectedSort={selectedSort}

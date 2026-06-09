@@ -1,6 +1,6 @@
 .app {
   min-height: 100vh;
-  padding: 24px;
+  /* padding: 24px; */
   color: #fff;
   background:
     radial-gradient(circle at top center, rgb(239 68 68 / 12%), transparent 30%),
@@ -9,6 +9,7 @@
 }
 
 .movie-list {
+  padding: 0px 24px 24px;
   max-width: 1400px;
   margin: 0 auto;
   min-height: 600px;

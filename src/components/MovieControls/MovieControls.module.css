@@ -6,11 +6,12 @@
   gap: 10px;
   max-width: 1400px;
   margin: 0 auto 24px;
+  padding: 0 24px;
 }
 
 .controlGroup {
   display: flex;
-  gap: 5px;
+  gap: 15px;
 }
 
 .select {
