@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import { fetchMovies } from './services/tmdb';
 import type { Movie } from './types/movie';
+import { MovieCard } from './components/MovieCard/MovieCard';
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -16,6 +17,7 @@ function App() {
 
         const data = await fetchMovies();
         setMovies(data.results);
+        console.log(data)
       } catch (error) {
         setError('Oops, unable to load movies. Please try again later');
         console.error(error);
@@ -34,7 +36,12 @@ function App() {
     <main>
       <section className="movie-list">
         {movies.length > 0 ? (
-          movies.map((movie) => <p key={movie.id}>{movie.title}</p>)
+          movies.map((movie) => 
+            <MovieCard 
+              key={movie.id}
+              movie={movie}
+            />
+          )
         ) : (
           <p>No movies found.</p>
         )}
