@@ -1,4 +1,10 @@
 .card {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInCard 0.45s ease forwards;
+}
+
+.cardInner {
   display: flex;
   flex-direction: column;
   border-radius: 15px;
@@ -10,7 +16,7 @@
   border: 1px solid #27272a;
 }
 
-.card:hover {
+.cardInner:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
 }
@@ -53,4 +59,11 @@
 
 .rating {
   font-weight: 600;
+}
+
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

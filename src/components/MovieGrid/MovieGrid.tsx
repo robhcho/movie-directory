@@ -4,13 +4,14 @@ import styles from './MovieGrid.module.css';
 
 interface MovieGridProps {
   movies: Movie[];
+  viewKey: string;
 }
 
-export const MovieGrid = ({ movies }: MovieGridProps) => {
+export const MovieGrid = ({ movies, viewKey }: MovieGridProps) => {
   return (
     <section className={styles.grid} aria-label="Movie results">
-      {movies.map((movie) => (
-        <MovieCard key={movie.id} movie={movie} />
+      {movies.map((movie, idx) => (
+        <MovieCard key={`${viewKey}-${movie.id}`} movie={movie} index={idx} />
       ))}
     </section>
   );
