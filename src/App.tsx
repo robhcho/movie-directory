@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import { fetchMovies } from './services/tmdb';
 import type { Movie } from './types/movie';
-import { MovieCard } from './components/MovieCard/MovieCard';
+import { MovieGrid } from './components/MovieGrid/MovieGrid';
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -17,7 +17,7 @@ function App() {
 
         const data = await fetchMovies();
         setMovies(data.results);
-        console.log(data)
+        console.log(data);
       } catch (error) {
         setError('Oops, unable to load movies. Please try again later');
         console.error(error);
@@ -33,18 +33,9 @@ function App() {
   if (error) return <p>{error}</p>;
 
   return (
-    <main>
+    <main className="app">
       <section className="movie-list">
-        {movies.length > 0 ? (
-          movies.map((movie) => 
-            <MovieCard 
-              key={movie.id}
-              movie={movie}
-            />
-          )
-        ) : (
-          <p>No movies found.</p>
-        )}
+        {movies.length > 0 ? <MovieGrid movies={movies} /> : <p>No movies found.</p>}
       </section>
     </main>
   );

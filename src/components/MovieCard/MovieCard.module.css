@@ -1,17 +1,22 @@
 .card {
   display: flex;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: 15px;
   overflow: hidden;
   background: #181a20;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  border: 1px solid #27272a;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgb(0 0 0 /25%);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
 }
 
 .poster {
+  width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
 }
@@ -19,7 +24,15 @@
 .posterPlaceholder {
   display: flex;
   align-items: center;
-  justify-content: center;  
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #27272a;
+  color: #a1a1aa;
+}
+
+.content {
+  padding: 12px;
 }
 
 .title {
@@ -33,4 +46,11 @@
   display: flex;
   justify-content: space-between;
   color: #a1a1aa;
+  font-size: 0.75rem;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rating {
+  font-weight: 600;
 }
