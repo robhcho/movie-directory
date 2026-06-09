@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 import { fetchMovies } from './services/tmdb';
+import type { Movie } from './types/movie';
 
-function App() {  
+function App() {
+  const [movies, setMovies] = useState<Movie[]>([])
+  
   useEffect(() => {
     const loadMovies = async () => {
       try {
         const data = await fetchMovies()
-        console.log(data)
+        setMovies(data.results)
       } catch (error) {
         console.error(error)
       }
@@ -18,7 +21,11 @@ function App() {
   
   return (
     <>
-      
+      <section className="movie-list">
+        {movies.map((movie) => (
+          <p key={movie.id}>{movie.title}</p>
+        ))}
+      </section>
     </>
   );
 }
