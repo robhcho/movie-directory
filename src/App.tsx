@@ -1,47 +1,27 @@
-import { useState, useEffect } from 'react';
 import './App.css';
-import { fetchMovies } from './services/tmdb';
-import type { Movie } from './types/movie';
 import { MovieGrid } from './components/MovieGrid/MovieGrid';
 import { MovieControls } from './components/MovieControls/MovieControls';
 import { Hero } from './components/Hero/Hero';
+import { useMovies } from './hooks/useMovies';
 
 function App() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [selectedGenre, setSelectedGenre] = useState('');
-  const [selectedSort, setSelectedSort] = useState('popularity.desc');
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const viewKey = `${selectedGenre}-${selectedSort}`;
-  const featuredMove = movies[0];
-
-  useEffect(() => {
-    const loadMovies = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        const data = await fetchMovies({
-          genreId: selectedGenre,
-          sortBy: selectedSort,
-        });
-        setMovies(data.results);
-      } catch (error) {
-        setError('Oops, unable to load movies. Please try again later');
-        console.error(error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadMovies();
-  }, [selectedGenre, selectedSort]);
+  const {
+    movies,
+    featuredMovie,
+    selectedGenre,
+    selectedSort,
+    isLoading,
+    error,
+    viewKey,
+    setSelectedGenre,
+    setSelectedSort,
+  } = useMovies();
 
   if (error) return <p>{error}</p>;
 
   return (
     <main className="app">
-      <Hero featuredMovie={featuredMove} />
+      <Hero featuredMovie={featuredMovie} />
 
       <MovieControls
         selectedGenre={selectedGenre}

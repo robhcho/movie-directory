@@ -33,7 +33,6 @@ export const MovieControls = ({
               </option>
             ))}
           </select>
-
         </div>
 
         <div className={styles.selectWrapper}>
