@@ -1,73 +1,84 @@
-# React + TypeScript + Vite
+# Movie Directory
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive movie discovery application built with React, Typescript, and Vite using TMDB API.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Features
+- Browse movies from the TMDB Discover endpoint
+- Filter movies by genre
+- Sort movies by:
+  - Most popular
+  - Highest rated
+  - Newest releases
+- Featured movie hero banner with dynamic backdrop image
+- Responsive movie grid layout
+- Loading and error states
+- Animated card transitions and hover interactions
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Tech Stack
+- React 19
+- Vite
+- Typescript
+- CSS Modules
+- Native Fetch API
+- ESLint
+- Prettier
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+### Getting Started
+Create a .env file and add:
+```
+VITE_TMDB_BASE_URL=<provided endpoint>
+VITE_TMDB_API_KEY=<provided key>
+```
+Install dependencies and run the development server
+```
+npm install
+npm start
+```
+Then open the app at:
+```
+http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+### How It Works
+1. T
+2. The value is sanitized and stored as a controlled input.
+3. The amount is split into:
+  - 70% Bitcoin allocation
+  - 30% Ethereum allocation
+4. The app fetches live exchange rates from Coinbase.
+5. The allocated USD values are converted into BTC and ETH amounts.
+6. Rates are refreshed automatically every 5 minutes.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+---
+
+### Tradeoffs
+- Filtering and sorting are performed through TMDB's API rather than client-side manipulation to ensure results reflect server's dataset.
+- A lightweight custom hook manages movie fetching and UI state instead of introducing a larger state management solution.
+- CSS Modules were chosen to keep styles component-scoped and avoid global styling conflicts.
+- Pagination and search were intentionall omitted to keep the implementation focused on assignment requirements.
+  
+---
+
+### Future Improvements
+- Add search by movie title.
+- Add pagination or infinite scrolling.
+- Implement request cancellation using AbortController
+- Add unit and integration tests
+- Add favoriting and/or watchlist functionality
+- Introduc image lazy loading for additional performance optimization.
+
+---
+
+### API
+
+Movie data provided by The Movie Database (TMDB):
+
+https://www.themoviedb.org/
