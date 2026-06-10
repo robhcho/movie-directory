@@ -1,0 +1,81 @@
+.card {
+  height: 100%;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInCard 0.45s ease forwards;
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #181a20;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  border: 1px solid #27272a;
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.cardInner:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgb(245 158 11);
+  box-shadow: 0 10px 25px rgb(0 0 0 / 25%);
+}
+
+.cardInner:hover .poster {
+  transform: scale(1.03);
+}
+
+.posterPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #27272a;
+  color: #a1a1aa;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rating {
+  font-weight: 600;
+}
+
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

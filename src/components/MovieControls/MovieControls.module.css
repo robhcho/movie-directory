@@ -1,0 +1,91 @@
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1400px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+}
+
+.controlGroup {
+  display: flex;
+  gap: 15px;
+}
+
+.selectWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 180px;
+  padding: 10px 32px 10px 15px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1000px;
+  background: rgba(24 26 32 / 88%);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.selectWrapper::after {
+  content: '⌄';
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-65%);
+  pointer-events: none;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.9rem;
+}
+
+.select:hover {
+  border-color: rgba(255 255 255 / 25%);
+  background: rgb(31 34 42 / 95%);
+}
+
+.select:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgb(245 158 11 / 18%);
+}
+
+.loader {
+  width: 15px;
+  height: 15px;
+  align-self: center;
+  border: 2px solid rgb(255 255 255 / 20%);
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .controls {
+    justify-content: stretch;
+  }
+
+  .controlGroup {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .selectWrapper,
+  .select {
+    width: 100%;
+  }
+}
