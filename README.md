@@ -48,15 +48,12 @@ http://localhost:5173
 ---
 
 ### How It Works
-1. T
-2. The value is sanitized and stored as a controlled input.
-3. The amount is split into:
-  - 70% Bitcoin allocation
-  - 30% Ethereum allocation
-4. The app fetches live exchange rates from Coinbase.
-5. The allocated USD values are converted into BTC and ETH amounts.
-6. Rates are refreshed automatically every 5 minutes.
-
+1. The application fetches movie data from TMDB's Discover Movies endpoint.
+2. Users can filter results by genre using TMDB's with_genres query param.
+3. Users can sort results by popularity, rating, or release date using TMDB's sort_by param.
+4. The first movie returned from current result set is displayed as featured movie in a hero section.
+5. Movies are rendered in a responsive grid with poster, title, rating, and release year.
+6. Loading and error states provide feedback during API requests.
 ---
 
 ### Tradeoffs
