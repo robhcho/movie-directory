@@ -20,4 +20,5 @@ export const GENRE_OPTIONS = [
 export const SORT_OPTIONS = [
   { label: 'Popularity', value: 'popularity.desc' },
   { label: 'Rating', value: 'vote_average.desc' },
+  { label: 'Newest', value: 'release_date.desc' },
 ] as const;

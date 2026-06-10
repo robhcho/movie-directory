@@ -5,7 +5,7 @@ interface HeroProps {
   featuredMovie?: Movie;
 }
 
-const TMDB_BACKDROP_BASE = 'https://image.tmdb.org/t/p/original/';
+const TMDB_BACKDROP_BASE = 'https://image.tmdb.org/t/p/original';
 
 export const Hero = ({ featuredMovie }: HeroProps) => {
   const backdropUrl = featuredMovie?.backdrop_path
@@ -27,7 +27,7 @@ export const Hero = ({ featuredMovie }: HeroProps) => {
           <div className={styles.featured}>
             <span className={styles.label}>Featured Movie</span>
             <h2 className={styles.movieTitle}>{featuredMovie.title}</h2>
-            <p className={styles.overview}>{featuredMovie.overview}</p>
+            {featuredMovie.overview && <p className={styles.overview}>{featuredMovie.overview}</p>}
             <div className={styles.movieMeta}>
               <span>⭐️ {featuredMovie.vote_average.toFixed(1)}</span>
             </div>

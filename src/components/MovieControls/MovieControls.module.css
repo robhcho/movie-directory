@@ -73,3 +73,19 @@
     transform: rotate(360deg);
   }
 }
+
+@media (max-width: 640px) {
+  .controls {
+    justify-content: stretch;
+  }
+
+  .controlGroup {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .selectWrapper,
+  .select {
+    width: 100%;
+  }
+}
