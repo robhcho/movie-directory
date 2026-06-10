@@ -14,7 +14,14 @@
   gap: 15px;
 }
 
+.selectWrapper {
+  position: relative;
+  display: inline-block;
+}
+
 .select {
+  appearance: none;
+  -webkit-appearance: none;
   min-width: 180px;
   padding: 10px 32px 10px 15px;
   border: 1px solid rgb(255 255 255 / 10%);
@@ -28,6 +35,17 @@
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     background 0.2s ease;
+}
+
+.selectWrapper::after {
+  content: "⌄";
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-65%);
+  pointer-events: none;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.9rem;
 }
 
 .select:hover {

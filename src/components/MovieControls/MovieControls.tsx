@@ -20,30 +20,35 @@ export const MovieControls = ({
     <section className={styles.controls} aria-label="Movie filters and sorting">
       {isLoading && <span className={styles.loader} aria-label="Loading movies" />}
       <div className={styles.controlGroup}>
-        <select
-          value={selectedGenre}
-          className={styles.select}
-          onChange={(e) => onGenreChange(e.target.value)}
-        >
-          <option value="">All Genres</option>
-          {GENRE_OPTIONS.map((genre) => (
-            <option key={genre.value} value={genre.value}>
-              {genre.label}
-            </option>
-          ))}
-        </select>
+        <div className={styles.selectWrapper}>
+          <select
+            value={selectedGenre}
+            className={styles.select}
+            onChange={(e) => onGenreChange(e.target.value)}
+          >
+            <option value="">All Genres</option>
+            {GENRE_OPTIONS.map((genre) => (
+              <option key={genre.value} value={genre.value}>
+                {genre.label}
+              </option>
+            ))}
+          </select>
 
-        <select
-          value={selectedSort}
-          className={styles.select}
-          onChange={(e) => onSortChange(e.target.value)}
-        >
-          {SORT_OPTIONS.map((sort) => (
-            <option key={sort.value} value={sort.value}>
-              {sort.label}
-            </option>
-          ))}
-        </select>
+        </div>
+
+        <div className={styles.selectWrapper}>
+          <select
+            value={selectedSort}
+            className={styles.select}
+            onChange={(e) => onSortChange(e.target.value)}
+          >
+            {SORT_OPTIONS.map((sort) => (
+              <option key={sort.value} value={sort.value}>
+                {sort.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
     </section>
   );
